@@ -14,6 +14,10 @@ The label (124 characters, 19 words, under the 180-character and
 the joke is the painfully familiar habit it names -- "just five more
 minutes" until the deadline, then a last-second panic that somehow
 counts as productive.
+
+Revision note: after writing the entry, the program reads it back and
+asserts it matches the line exactly, so a truncated or altered write
+fails loudly instead of submitting a different entry than reviewed.
 """
 
 import os
