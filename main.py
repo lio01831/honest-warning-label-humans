@@ -37,6 +37,11 @@ def main():
     os.makedirs(out_dir, exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="") as fh:
         fh.write(LINE)
+    # Self-check: what landed on disk must be exactly the line, so a
+    # truncated or altered write fails loudly instead of submitting a
+    # different entry than the one reviewed.
+    with open(path, "r", encoding="utf-8", newline="") as fh:
+        assert fh.read() == LINE, "entry.txt on disk differs from LINE"
     print("wrote %s (%d characters, %d words)" % (path, len(LINE), len(LINE.split())))
 
 
